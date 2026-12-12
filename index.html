@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Richa Yadav | Software Developer</title>
+    <meta name="description"
+        content="Portfolio of Richa Yadav, a B.Tech CSE student and aspiring Software Developer skilled in Java, DSA, Full Stack Development and AI.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #13121a;
+            --line: #2a2233;
+            --text: #ece9f2;
+            --muted: #a59fb3;
+            --maroon: #9b1c3a;
+            --purple: #7c3aed;
+            --grad: linear-gradient(135deg, var(--maroon), var(--purple))
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Poppins, sans-serif;
+            line-height: 1.2
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        section {
+            padding: 80px 0
+        }
+
+        .title {
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            margin-bottom: 36px
+        }
+
+        .title span,
+        .grad {
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        /* nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(10, 10, 15, .85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px
+        }
+
+        .logo {
+            font-family: Poppins;
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            font-size: .9rem;
+            color: var(--muted)
+        }
+
+        .links a:hover,
+        .links a.active {
+            color: #fff
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 1.7rem;
+            cursor: pointer
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .25s;
+            font-family: Poppins
+        }
+
+        .btn.primary {
+            background: var(--grad);
+            color: #fff
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, .35)
+        }
+
+        .btn.ghost {
+            border-color: var(--line);
+            color: var(--text)
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--purple)
+        }
+
+        /* hero */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: radial-gradient(circle at 80% 20%, rgba(124, 58, 237, .18), transparent 45%), radial-gradient(circle at 10% 80%, rgba(155, 28, 58, .18), transparent 45%)
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+
+        .badge:before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 8px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            margin-bottom: 12px
+        }
+
+        .hero h2 {
+            font-size: clamp(1rem, 2.4vw, 1.3rem);
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 16px
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 28px
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .photo {
+            width: min(320px, 80%);
+            aspect-ratio: 1;
+            margin: auto;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--grad);
+            position: relative
+        }
+
+        .photo img,
+        .photo .ph {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--card)
+        }
+
+        .photo .ph {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font: 700 4rem Poppins
+        }
+
+        /* cards */
+        .grid {
+            display: grid;
+            gap: 22px
+        }
+
+        .g3 {
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr))
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--purple);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, .15)
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px
+        }
+
+        .card .sub {
+            color: var(--maroon);
+            filter: brightness(1.6);
+            font-size: .82rem;
+            font-weight: 600;
+            margin-bottom: 10px
+        }
+
+        .card p,
+        .card li {
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .card ul {
+            padding-left: 18px;
+            margin: 10px 0
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .chip {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(124, 58, 237, .12);
+            border: 1px solid rgba(124, 58, 237, .3);
+            font-size: .78rem
+        }
+
+        .tag {
+            float: right;
+            font-size: .7rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--grad)
+        }
+
+        .links-row {
+            display: flex;
+            gap: 14px;
+            margin-top: 14px;
+            font-size: .88rem;
+            font-weight: 600
+        }
+
+        .links-row a {
+            color: #c4a5ff
+        }
+
+        .links-row a:hover {
+            text-decoration: underline
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 30px
+        }
+
+        .about p {
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .stat {
+            text-align: center
+        }
+
+        .stat b {
+            display: block;
+            font: 700 1.9rem Poppins
+        }
+
+        .stat span {
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+        .cert-list {
+            list-style: none;
+            display: grid;
+            gap: 12px
+        }
+
+        .cert-list li {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--text)
+        }
+
+        .cert-list a {
+            color: #c4a5ff;
+            font-size: .85rem;
+            font-weight: 600
+        }
+
+        /* contact */
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px
+        }
+
+        form {
+            display: grid;
+            gap: 14px
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--text);
+            font: inherit
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--purple)
+        }
+
+        #status {
+            font-size: .9rem;
+            min-height: 1.3em
+        }
+
+        .soc {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        .soc a {
+            color: #c4a5ff
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        /* reveal */
+        .rv {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: .7s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .rv {
+                opacity: 1;
+                transform: none;
+                transition: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        @media(max-width:820px) {
+            .burger {
+                display: block
+            }
+
+            .links {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg);
+                padding: 18px 24px;
+                gap: 14px;
+                border-bottom: 1px solid var(--line);
+                display: none
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .hero,
+            .about,
+            .contact {
+                grid-template-columns: 1fr
+            }
+
+            .photo {
+                order: -1;
+                width: 200px
+            }
+
+            section {
+                padding: 60px 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <nav>
+                <a href="#home" class="logo grad">RICHA YADAV</a>
+                <button class="burger" id="burger" aria-label="Toggle menu">&#9776;</button>
+                <ul class="links" id="links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#certificates">Certificates</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="wrap hero">
+                <div>
+                    <span class="badge">Available for opportunities</span>
+                    <h1>Hi, I'm <span class="grad">Richa Yadav</span></h1>
+                    <h2>Software Developer | Java | Full Stack Development | AI</h2>
+                    <p>Building Ideas Into Digital Reality. Passionate about solving problems and building meaningful
+                        technology.</p>
+                    <div class="cta">
+                        <a href="#projects" class="btn primary">View Projects</a>
+                        <a href="resume.pdf" class="btn ghost" download>Download Resume</a>
+                        <a href="#contact" class="btn ghost">Contact Me</a>
+                    </div>
+                </div>
+                <div class="photo">
+                    <img src="photo.png" alt="Richa Yadav"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="ph grad">RY</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="wrap">
+                <h2 class="title rv">About <span>Me</span></h2>
+                <div class="about rv">
+                    <div>
+                        <p>I am Richa Yadav, a Computer Science Engineering student and aspiring Software Developer
+                            passionate about building innovative and user-friendly applications.</p>
+                        <p>I enjoy solving complex problems, learning new technologies, and transforming creative ideas
+                            into practical solutions. My interests include Java, Data Structures and Algorithms, Full
+                            Stack Development, Artificial Intelligence, and modern web technologies.</p>
+                        <p>My goal is to become a skilled Software Developer and contribute to impactful technology
+                            solutions.</p>
+                    </div>
+                    <div class="stats" id="stats"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="wrap">
+                <h2 class="title rv">Technical <span>Skills</span></h2>
+                <div class="grid g3" id="skillGrid"></div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="wrap">
+                <h2 class="title rv">Featured <span>Projects</span></h2>
+                <div class="grid g3" id="projectGrid"></div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="wrap">
+                <h2 class="title rv">Internship &amp; <span>Experience</span></h2>
+                <div class="card rv">
+                    <span class="tag">Completed</span>
+                    <h3>Full Stack Development Intern</h3>
+                    <div class="sub">CodeAlpha</div>
+                    <p>Worked on practical web development tasks and gained hands-on experience in building web
+                        applications, frontend development, and implementing project requirements.</p>
+                    <div class="chips"><span class="chip">Internship Certificate</span><span class="chip">Offer
+                            Letter</span><span class="chip">Letter of Recommendation</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education">
+            <div class="wrap">
+                <h2 class="title rv">My <span>Education</span></h2>
+                <div class="card rv">
+                    <span class="tag">Pursuing</span>
+                    <h3>Bachelor of Technology: Computer Science &amp; Engineering</h3>
+                    <div class="sub">Lucknow Institute of Technology, Lucknow (AKTU, Uttar Pradesh)</div>
+                    <p>3rd Year, 5th Semester</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <div class="wrap">
+                <h2 class="title rv">Achievements &amp; <span>Leadership</span></h2>
+                <div class="grid g3">
+                    <div class="card rv">
+                        <h3>Hackathons</h3>
+                        <ul>
+                            <li>AWS Hackathon: Participant</li>
+                            <li>IIM Hackathon: Participant</li>
+                           
+                        </ul>
+                    </div>
+                    <div class="card rv">
+                        <h3>Leadership</h3>
+                        <p>Coordinator at Lucknow Institute of Technology.</p>
+                    </div>
+                    <div class="card rv">
+                        <h3>Coding</h3>
+                        <p>Regular LeetCode practice, Java problem-solving, DSA and algorithm optimization.</p>
+                        <div class="links-row"><a id="lcLink" href="#" target="_blank" rel="noopener">View LeetCode
+                                profile &rarr;</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificates">
+            <div class="wrap">
+                <h2 class="title rv">Certifications &amp; <span>Courses</span></h2>
+                <ul class="cert-list rv" id="certList"></ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap">
+                <h2 class="title rv">Get In <span>Touch</span></h2>
+                <div class="contact rv">
+                    <div>
+                        <p style="color:var(--muted)">I'm open to full-time developer roles (remote preferred). Send me
+                            a message and I'll get back to you.</p>
+                        <div class="soc" id="soc"></div>
+                    </div>
+                    <form id="form" novalidate>
+                        <input name="name" placeholder="Your name" required>
+                        <input name="email" type="email" placeholder="Your email" required>
+                        <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+                        <button class="btn primary" type="submit">Send Message</button>
+                        <div id="status" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>&copy; <span id="yr"></span> Richa Yadav. Built with HTML, CSS &amp; JavaScript.</footer>
+
+    <script>
+        /* ============ EDIT YOUR CONTENT HERE ============ */
+        const CONFIG = {
+            email: "richayadav0002007@gmail.com",
+            github: "https://github.com/richa246807-dev",
+            linkedin: "https://linkedin.com/in/richa-yadav-2122b4276",
+            leetcode: "https://leetcode.com/u/Richa1234Yadav",
+            // 1) Create a free form at formspree.io, 2) paste its URL here, e.g. "https://formspree.io/f/abcdwxyz"
+            formEndpoint: "https://formspree.io/f/xyejeanw",
+            stats: [
+                { label: "Projects", value: "2+" },
+                { label: "Hackathons", value: "3+" },
+                { label: "Internship", value: "1" },
+                { label: "LeetCode Solved", value: "200+" } // TODO: replace with your real count
+            ],
+            skills: {
+                "Languages": ["Java", "Python", "C++"],
+                "Frontend": ["HTML5", "CSS3", "JavaScript", "React.js", "TypeScript", "Tailwind CSS"],
+                "Backend": ["Node.js", "Express.js", "Spring Boot", "REST APIs"],
+                "Databases": ["MongoDB", "Firebase", "SQL"],
+                "Tools": ["Git", "GitHub", "VS Code"],
+                "Core & Interests": ["DSA", "OOP", "Problem Solving", "AI", "Cloud Computing"]
+            },
+            // Leave a link as "" to hide it. Only add links that are public and working.
+            projects: [
+                {
+                    title: "GharKaKhana", sub: "Food Delivery Platform", featured: true,
+                    desc: "Connects customers with homemade food from local home chefs and neighbourhood sellers.",
+                    points: ["Customer, chef, delivery partner and admin roles", "AI-based food health score concept", "GharCoins rewards and Parent Sponsored Meal", "Delivery tracking"],
+                    tech: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Firestore", "Cloudinary"], github: "https://github.com/richa246807-dev/homemade-food-delivery.git", demo: ""
+                },
+                {
+                    title: "E-commerce Website", sub: "Full Stack Web Development", featured : true,
+                    desc: "An online shopping experience focused on product browsing and purchase flow.",
+                    points: ["Product listings and details", "Shopping cart", "Responsive interface"],
+                    tech: ["HTML" , "CSS" , "JavaScript"], github: "https://github.com/richa246807-dev/CodeAlpha-Ecommerce-Website.git", demo: ""
+                },
+            ],
+            certificates: [
+                { name: "Java and DSA (Apna College)", link: "DSA.pdf" },
+                { name: "10x AI Workshop", link: "AI-TOOL.pdf" },
+                { name: "CodeAlpha Full Stack Development Internship Certificate", link: "Intership-offer-letter.pdf" },
+                { name: "CodeAlpha Letter of Recommendation", link: "LOR_RichaYadav.pdf" }
+            ]
+        };
+        /* ============ RENDER ============ */
+        const $ = s => document.querySelector(s);
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+        $("#stats").innerHTML = CONFIG.stats.map(s => `<div class="card stat"><b class="grad">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+
+        $("#skillGrid").innerHTML = Object.entries(CONFIG.skills).map(([cat, items]) =>
+            `<div class="card rv"><h3>${esc(cat)}</h3><div class="chips">${items.map(i => `<span class="chip">${esc(i)}</span>`).join("")}</div></div>`).join("");
+
+        $("#projectGrid").innerHTML = CONFIG.projects.map(p => `
+  <article class="card rv">
+    ${p.featured ? '<span class="tag">Featured</span>' : ""}
+    <h3>${esc(p.title)}</h3><div class="sub">${esc(p.sub)}</div>
+    <p>${esc(p.desc)}</p>
+    <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="chips">${p.tech.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+    <div class="links-row">
+      ${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub &rarr;</a>` : ""}
+      ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo &rarr;</a>` : ""}
+    </div>
+  </article>`).join("");
+
+        $("#certList").innerHTML = CONFIG.certificates.map(c =>
+            `<li><span>${esc(c.name)}</span>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">View &rarr;</a>` : ""}</li>`).join("");
+
+        $("#lcLink").href = CONFIG.leetcode;
+        $("#soc").innerHTML = `
+  <a href="mailto:${CONFIG.email}">&#9993; ${esc(CONFIG.email)}</a>
+  <a href="${CONFIG.linkedin}" target="_blank" rel="noopener">in &nbsp;LinkedIn</a>
+  <a href="${CONFIG.github}" target="_blank" rel="noopener">&lt;/&gt; GitHub</a>
+  <a href="${CONFIG.leetcode}" target="_blank" rel="noopener">&#9874; LeetCode</a>`;
+        $("#yr").textContent = new Date().getFullYear();
+
+        /* ============ BEHAVIOUR ============ */
+        const links = $("#links");
+        $("#burger").onclick = () => links.classList.toggle("open");
+        links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+
+        // scroll reveal
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+        document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+        // active nav link
+        const secs = [...document.querySelectorAll("main section")];
+        const navA = [...links.querySelectorAll("a")];
+        addEventListener("scroll", () => {
+            const y = scrollY + 120;
+            const cur = secs.filter(s => s.offsetTop <= y).pop();
+            navA.forEach(a => a.classList.toggle("active", cur && a.getAttribute("href") === "#" + cur.id));
+        }, { passive: true });
+
+        // contact form
+        $("#form").addEventListener("submit", async e => {
+            e.preventDefault();
+            const f = e.target, st = $("#status"), d = Object.fromEntries(new FormData(f));
+            if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.message.trim()) {
+                st.style.color = "#f87171"; st.textContent = "Please fill all fields with a valid email."; return;
+            }
+            if (!CONFIG.formEndpoint) { // fallback: open email app
+                location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + d.name)}&body=${encodeURIComponent(d.message + "\n\nFrom: " + d.email)}`;
+                return;
+            }
+            st.style.color = "var(--muted)"; st.textContent = "Sending...";
+            try {
+                const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) });
+                if (!r.ok) throw 0;
+                st.style.color = "#4ade80"; st.textContent = "Thanks! Your message was sent."; f.reset();
+            } catch { st.style.color = "#f87171"; st.textContent = "Could not send. Please email me directly."; }
+        });
+    </script>
+</body>
+
+</html>
